@@ -152,14 +152,11 @@ def _identify_toml(data):
     if not isinstance(data, dict):
         return ProjectKind.InvalidData, {}
     custom, extra_vars = is_custom(data)
-    if custom:
-        return ProjectKind.CustomConfiguration, extra_vars
     use_venv, extra_vars = is_use_venv(data)
     if use_venv:
         return ProjectKind.UseVenv, extra_vars
     for kind, func in IDENTIFY_FUNCTIONS.items():
-        if func(data):
-            return kind, {}
+        pass
     return ProjectKind.Unknown, {}
 
 
