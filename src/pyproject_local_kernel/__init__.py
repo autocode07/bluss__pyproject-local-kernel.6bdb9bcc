@@ -134,8 +134,6 @@ def is_uv(data: dict):
 
 def is_use_venv(data: dict):
     use_venv = get_dotkey(data, f'tool.{MY_TOOL_NAME}.use-venv', None)
-    if use_venv is not None and not isinstance(use_venv, str):
-        use_venv = None
     return use_venv is not None, {'use_venv': use_venv}
 
 
