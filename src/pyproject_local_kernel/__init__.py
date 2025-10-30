@@ -182,7 +182,8 @@ def identify(file):
 
 
 def get_venv_bin_python(base_venv: Path):
-    is_windows = os.name == "nt"
-    script_dir = "Scripts" if is_windows else "bin"
-    extension = ".exe" if is_windows else ""
-    return base_venv / script_dir / Path("python").with_suffix(extension)
+    """TODO: Implement this function"""
+    if os.name == 'nt':  # Windows
+        return base_venv / "Scripts" / "python.exe"
+    else:  # Unix-like systems (Linux, macOS)
+        return base_venv / "bin" / "python"
