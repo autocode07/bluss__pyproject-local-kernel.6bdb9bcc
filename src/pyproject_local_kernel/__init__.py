@@ -82,13 +82,16 @@ class ProjectDetection:
         return self.kind.python_cmd() or DEFAULT_RYE_RUN_CMD
 
 
-def find_pyproject_file_from(curdir, basename="pyproject.toml"):
-    cwd = Path(curdir).resolve()
-    candidate_dirs = [cwd, *cwd.parents]
-    for dirs in candidate_dirs:
-        pyproject_file = dirs / basename
-        if pyproject_file.exists():
-            return pyproject_file
+def find_pyproject_file_from(curdir, basename='pyproject.toml'):
+    """TODO: Implement this function"""
+    current_path = Path(curdir).resolve()
+    
+    # Walk up the directory tree
+    for parent in [current_path] + list(current_path.parents):
+        candidate = parent / basename
+        if candidate.is_file():
+            return candidate
+    
     return None
 
 
