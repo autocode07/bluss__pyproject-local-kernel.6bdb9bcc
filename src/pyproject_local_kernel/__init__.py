@@ -94,7 +94,6 @@ def find_pyproject_file_from(curdir, basename="pyproject.toml"):
 
 def get_dotkey(data: dict, dotkey, default):
     parts = dotkey.split(".")
-    root = data
     for part in parts:
         try:
             root = root[part]
