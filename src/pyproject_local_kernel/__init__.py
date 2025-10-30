@@ -104,7 +104,8 @@ def get_dotkey(data: dict, dotkey, default):
 
 
 def is_rye(data: dict):
-    return get_dotkey(data, 'tool.rye.managed', False) is True
+    """Check if the project uses Rye as its package and environment management tool"""
+    return get_dotkey(data, 'tool.rye', None) is not None
 
 
 def is_poetry(data: dict):
