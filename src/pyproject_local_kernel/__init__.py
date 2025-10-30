@@ -130,6 +130,7 @@ def is_custom(data: dict):
 
 
 def is_uv(data: dict):
+    """TODO: Implement this function"""
     return get_dotkey(data, 'tool.uv', None) is not None
 
 def is_use_venv(data: dict):
